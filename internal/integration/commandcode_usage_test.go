@@ -9,15 +9,14 @@ import (
 )
 
 // commandCodeNDJSONResponder answers with the AI SDK v5 NDJSON event stream
-// Command Code serves on /alpha/generate: a text delta, then a finish event
+// Command Code serves on /v1/generate: a text delta, then a finish event
 // whose totalUsage carries input/output tokens plus cached reads and
 // reasoning tokens.
 func commandCodeNDJSONResponder() http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		// CLI v1.88.5 (upstream decolua/9router@b114fa9f moved the identity
-		// version from 1.88.0); the fake upstream gates on the same value the
-		// executor now sends.
-		if got := r.Header.Get("x-command-code-version"); got != "1.88.5" {
+		// CLI v1.96.2: the Go plan rejects anything older than 1.96.0, so the
+		// fake upstream gates on the same value the executor now sends.
+		if got := r.Header.Get("x-command-code-version"); got != "1.96.2" {
 			w.WriteHeader(http.StatusForbidden)
 			_, _ = w.Write([]byte(`{"success":false,"error":{"code":"FORBIDDEN","status":403,"message":"bad identity headers"}}`))
 			return

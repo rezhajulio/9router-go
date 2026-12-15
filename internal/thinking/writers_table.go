@@ -444,7 +444,7 @@ func writeKiro(c *writerCtx) {
 }
 
 // writeCommandcode emits the CommandCode dialect: the native CLI sends
-// reasoning_effort inside the params of the /alpha/generate envelope. Go's
+// reasoning_effort inside the params of the /v1/generate envelope. Go's
 // flat OpenAI body has no params object — buildCommandcodeBody wraps it
 // later and copies the whitelisted top-level keys into params — so the field
 // is written at the top level.

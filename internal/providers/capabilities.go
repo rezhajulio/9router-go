@@ -101,13 +101,13 @@ func GetCapabilitiesForModel(provider, model string) Capabilities {
 		baseModel = after
 	}
 
-	// CommandCode routes every model through one /alpha/generate wire, so the
+	// CommandCode routes every model through one /v1/generate wire, so the
 	// per-family patterns below (deepseek-v4 → vision:false, thinkingFormat
 	// deepseek, …) must not win here. Upstream short-circuits the same way
 	// (open-sse/providers/capabilities.js:570).
 	// The goat entry is the documented Provider API: three lanes, per-model
 	// windows from the live feed, and a thinking shape that follows the lane the
-	// model is declared on. It must not inherit the /alpha/generate block below,
+	// model is declared on. It must not inherit the /v1/generate block below,
 	// whose single-lane assumptions (1M window for everything, the CLI thinking
 	// writer) are exactly what this provider exists to correct.
 	if isCommandCodeGoatProvider(provider) {

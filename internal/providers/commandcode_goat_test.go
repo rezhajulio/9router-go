@@ -56,7 +56,7 @@ func TestCommandcodeGoatProviderAliases(t *testing.T) {
 	if !isCommandCodeGoatProvider("cmc-goat") {
 		t.Errorf("isCommandCodeGoatProvider(cmc-goat) = false")
 	}
-	// Must NOT match the legacy /alpha/generate provider
+	// Must NOT match the legacy /v1/generate provider
 	if isCommandCodeProvider("commandcode-goat") {
 		t.Errorf("isCommandCodeProvider(commandcode-goat) should be false")
 	}

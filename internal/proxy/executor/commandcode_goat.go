@@ -16,7 +16,7 @@ import (
 
 // Command Code's documented Provider API (https://commandcode.ai/docs/provider)
 // is a different product surface from the `commandcode` provider beside it.
-// That entry speaks the CLI's internal /alpha/generate envelope with spoofed
+// That entry speaks the CLI's internal /v1/generate envelope with spoofed
 // CLI identity headers, because it predates the public API. This provider is
 // the documented one: standard OpenAI and Anthropic schemas, three lanes, no
 // identity spoofing, and the same key.

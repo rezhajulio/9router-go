@@ -119,7 +119,7 @@ func commandcodeParseToolArguments(v any) any {
 // toolName: standard OpenAI SDK and Claude Code tool turns omit the name on
 // the response message, so the id is resolved through the assistant-turn
 // tool_calls pass (toolCallNames) and falls back to "unknown" — an empty
-// toolName crashes the provider's /alpha/generate validation.
+// toolName crashes the provider's /v1/generate validation.
 //
 // output type: a failed execution (is_error, or status "error") is carried as
 // {type:"error-text"} per the CLI wire protocol; everything else stays text.
@@ -374,7 +374,7 @@ func commandcodeConvertMessages(rawMsgs []any) (messages []any, system string) {
 	return converted, strings.Join(systemTexts, "\n\n")
 }
 
-// commandCodeMaxTokensLimit is the ceiling the live /alpha/generate endpoint
+// commandCodeMaxTokensLimit is the ceiling the live /v1/generate endpoint
 // enforces on params.max_tokens. A larger budget is rejected with a 400, so
 // an over-limit client budget is clamped down to it rather than forwarded.
 const commandCodeMaxTokensLimit = 200000

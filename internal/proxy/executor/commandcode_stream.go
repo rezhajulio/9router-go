@@ -103,7 +103,7 @@ func ParseCommandCodeError(event map[string]any) (int, string) {
 }
 
 // handleCommandcodeNonStream answers a `stream:false` request. CommandCode's
-// /alpha/generate always returns NDJSON (the client's `stream` is ignored — the
+// /v1/generate always returns NDJSON (the client's `stream` is ignored — the
 // build hardcode mimics upstream, whose executor forces body.stream = 1), so
 // the frames are produced exactly as they are for a streaming client and then
 // folded into one chat.completion. Without this a non-streaming client received

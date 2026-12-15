@@ -2,7 +2,7 @@ package providers
 
 import "strings"
 
-// CommandCode serves every model from a single /alpha/generate endpoint, so the
+// CommandCode serves every model from a single /v1/generate endpoint, so the
 // model families it resells (deepseek-v4, kimi, glm, qwen, step, …) must not
 // inherit their own wire format here. This is the Go port of the commandcode
 // short-circuit at the top of getCapabilitiesForModel
@@ -10,7 +10,7 @@ import "strings"
 
 // commandCodeContextWindow and commandCodeMaxOutput are the limits CommandCode
 // advertises for its whole catalog, independent of the underlying family.
-// Upstream caps cmc/* at 1M/384k, but the live /alpha/generate endpoint
+// Upstream caps cmc/* at 1M/384k, but the live /v1/generate endpoint
 // validates params.max_tokens <= 200000 and rejects larger budgets with a 400
 // (upstream decolua/9router#5268). The advertised cap is the enforced one,
 // so clients that trust /v1/models stay inside it.

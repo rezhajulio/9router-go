@@ -609,15 +609,16 @@ var KnownProviders = map[string]ProviderConfig{
 		Format:     "openai-responses",
 	},
 	"commandcode": {
-		BaseURL:    "https://api.commandcode.ai/alpha/generate",
+		BaseURL:    "https://api.commandcode.ai/v1/generate",
 		AuthHeader: "Authorization",
 		AuthScheme: "bearer",
 		StaticHeaders: map[string]string{
-			// Static identity headers of command-code@1.88.5
-			// buildCommandAuthHeaders() (upstream decolua/9router b1effa03,
-			// version aligned to CLI v1.88.5 in decolua/9router@b114fa9f).
+			// Static identity headers of command-code@1.96.2
+			// buildCommandAuthHeaders(). The CLI moved to the /v1 API in
+			// 1.95.0 and the Go plan rejects anything older than 1.96.0
+			// (command-code CHANGELOG 1.96.0, "Go plan updates").
 			"User-Agent":             "cli",
-			"x-command-code-version": "1.88.5",
+			"x-command-code-version": "1.96.2",
 			"x-cli-environment":      "production",
 			"x-cli-surface":          "cli",
 			"x-taste-learning":       "false",

@@ -155,7 +155,7 @@ func validateProviderKey(ctx context.Context, provider string, cfg providers.Pro
 	case "nace":
 		return validateSystemOneLane(ctx, apiKey, naceProbeURL, naceProbeModel)
 	case "commandcode", "commandcode-goat":
-		// Command Code uses the same user_... key across the CLI (/alpha/generate)
+		// Command Code uses the same user_... key across the CLI (/v1/generate)
 		// and the documented Provider API. whoami validates the key without
 		// spending credits on either lane.
 		headers := validateAuthHeaders(cfg, apiKey)

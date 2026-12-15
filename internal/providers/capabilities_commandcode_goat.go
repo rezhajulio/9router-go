@@ -4,7 +4,7 @@ import "strings"
 
 // Command Code's documented Provider API (commandcode.ai/docs/provider) is a
 // different product surface from the `commandcode` entry beside it. That entry
-// speaks the CLI's internal /alpha/generate envelope with spoofed CLI identity
+// speaks the CLI's internal /v1/generate envelope with spoofed CLI identity
 // headers, because it predates the public API and its key is a CLI key. This
 // provider is the documented one: standard OpenAPI/Anthropic schemas, three
 // lanes, no identity spoofing, and the same key.

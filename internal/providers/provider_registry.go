@@ -1130,7 +1130,7 @@ var ProviderRegistry = map[string]ProviderMeta{
 	},
 	// Command Code's documented Provider API (commandcode.ai/docs/provider) —
 	// a separate entry from `commandcode` above, which speaks the CLI's
-	// internal /alpha/generate envelope. This one is standard OpenAI
+	// internal /v1/generate envelope. This one is standard OpenAI
 	// Chat/Responses plus Anthropic Messages on one bearer, with the lane
 	// chosen per model from the live catalogue's supported_endpoints.
 	"commandcode-goat": {
